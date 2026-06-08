@@ -1,0 +1,6 @@
+// Component-level styles are minimal — layout is handled via Tailwind utility classes.
+// Only add styles here for things Tailwind cannot express.
+
+:host {
+  display: inline-block;
+}

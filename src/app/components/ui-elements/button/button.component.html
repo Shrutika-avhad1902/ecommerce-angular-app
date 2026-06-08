@@ -1,0 +1,44 @@
+<button
+  class="inline-flex items-center justify-center gap-2 font-montserrat font-bold tracking-button transition-all duration-200 border-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary"
+  [ngClass]="buttonClasses"
+  [disabled]="disabled"
+  (click)="onClick()"
+  type="button">
+
+  @if (iconLeft) {
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="iconSize"
+      [attr.height]="iconSize"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  }
+
+  @if (!iconOnly) {
+    <span>{{ label }}</span>
+  }
+
+  @if (iconRight || iconOnly) {
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="iconSize"
+      [attr.height]="iconSize"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  }
+
+</button>

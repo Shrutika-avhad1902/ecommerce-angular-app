@@ -1,0 +1,15 @@
+<figure class="flex flex-col gap-[8px] m-0">
+  <div [class]="containerClasses">
+    <img
+      [src]="displaySrc"
+      [alt]="alt"
+      [attr.loading]="loading"
+      [class]="fitClass" />
+  </div>
+
+  @if (caption) {
+    <figcaption class="font-montserrat text-[12px] leading-5 tracking-[0.2px] text-muted text-center">
+      {{ caption }}
+    </figcaption>
+  }
+</figure>

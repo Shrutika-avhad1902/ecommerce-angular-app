@@ -1,0 +1,55 @@
+// Shadow appears on scroll — position is always sticky (set in template)
+
+// Desktop nav link
+.nav-link {
+  @apply px-3 py-2 text-sm font-semibold text-muted
+         rounded hover:text-primary
+         transition-colors duration-200
+         focus:outline-none focus-visible:ring-2 focus-visible:ring-primary;
+}
+
+.nav-link-active {
+  @apply text-primary;
+}
+
+// Dropdown panel — fade-down animation registered in tailwind.config.js
+.dropdown {
+  @apply absolute top-full left-0 mt-1 w-44
+         bg-white rounded-lg shadow-lg border border-gray-100
+         py-1 z-50
+         animate-fade-down;
+}
+
+.dropdown-item {
+  @apply block px-4 py-2 text-sm text-muted
+         hover:bg-gray-50 hover:text-primary
+         transition-colors duration-150
+         focus:outline-none focus-visible:bg-gray-50;
+}
+
+// Mobile nav link
+.mobile-nav-link {
+  @apply block px-3 py-2.5 text-sm font-semibold text-title
+         rounded hover:bg-gray-50 hover:text-primary
+         transition-colors duration-150
+         focus:outline-none;
+}
+
+// Icon buttons
+.icon-btn {
+  @apply text-title hover:text-primary
+         transition-colors duration-200
+         focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded;
+}
+
+// Cart badge
+.cart-badge {
+  @apply absolute -top-1.5 -right-1.5
+         w-4 h-4 rounded-full
+         bg-primary text-white
+         text-3xs font-bold
+         flex items-center justify-center
+         leading-none;
+}
+
+// @keyframes moved to tailwind.config.js → theme.extend.keyframes.fade-down

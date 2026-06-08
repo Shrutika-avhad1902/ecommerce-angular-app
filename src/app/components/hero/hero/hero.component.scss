@@ -1,0 +1,57 @@
+// ── Slide transitions ──────────────────────────────────────────────────────
+.hero-slide {
+  @apply transition-[opacity,transform] duration-[600ms] ease-in-out;
+}
+
+.slide-active {
+  @apply opacity-100 z-10;
+}
+
+.slide-inactive {
+  @apply opacity-0 z-0 pointer-events-none;
+}
+
+// ── Navigation arrows (Figma: simple white chevrons, no background) ─────────
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  color: white;
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.8;
+  padding: 0;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+  }
+}
+
+// ── Indicators (Figma: two white pills w-[62px] h-[10px], gap-[1px]) ────────
+.carousel-indicator {
+  width: 62px;
+  height: 10px;
+  background-color: white;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+
+  &:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+}
+
+.indicator-active {
+  opacity: 1;
+}
