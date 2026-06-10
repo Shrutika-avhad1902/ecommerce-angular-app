@@ -1,5 +1,4 @@
-import { Component, HostListener, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, HostListener, Input, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 export interface NavItem {
@@ -11,18 +10,24 @@ export interface NavItem {
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
+  @Input() cartItemCount: number | null = null;
+  @Input() favouriteItemCount: number | null = null;
+  @Input() isTransparent = false;
+  @Input() mobileNavDark = false;
+  @Input() showMemberCta = false;
+
   isScrolled = signal(false);
   mobileMenuOpen = signal(false);
   activeDropdown = signal<string | null>(null);
 
-  navItems: NavItem[] = [
+  readonly navItems: NavItem[] = [
     { label: 'Home',    path: '/' },
-    { label: 'Shop',    path: '/shop',    children: [
+    { label: 'Shop',    path: '/shop', children: [
       { label: 'All Products', path: '/shop' },
       { label: 'New Arrivals', path: '/shop/new' },
       { label: 'Sale',         path: '/shop/sale' },
@@ -50,4 +55,3 @@ export class HeaderComponent {
     this.activeDropdown.set(null);
   }
 }
-

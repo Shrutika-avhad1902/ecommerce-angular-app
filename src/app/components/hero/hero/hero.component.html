@@ -1,11 +1,11 @@
-<!-- Hero Carousel — Figma: desktop-shop-header-1 / node 3017:10587 -->
+<!-- Hero carousel -->
 <section
-  class="relative w-full overflow-hidden bg-white border border-[#dedede] rounded-[5px] h-[753px] md:h-[716px]"
+  class="relative w-full overflow-hidden bg-white h-[753px] md:h-[716px] "
+  [class.hero-no-offset]="stickyHeaderHeight === 0"
   aria-label="Hero carousel"
   (mouseenter)="pause()"
   (mouseleave)="resume()">
 
-  <!-- ── Slides ────────────────────────────────────────────────── -->
   @for (slide of slides; track slide.id; let i = $index) {
     <div
       class="hero-slide absolute inset-0 w-full h-full"
@@ -15,71 +15,71 @@
       [attr.aria-hidden]="i !== activeIndex()"
       [attr.aria-label]="'Slide ' + (i + 1) + ' of ' + slides.length">
 
-      <!-- ── LAYOUT TYPE 1a: Full-cover image, left-aligned text, large typography (slide 1) ─ -->
+      <!-- Full-cover image, left-aligned text -->
       @if (slide.imageUrl && !slide.centered && !slide.smallText && !slide.productImageUrl) {
         <img
-          [src]="slide.imageUrl"
+          [attr.src]="getPreloadedImageSrc(i, slide.imageUrl)"
           [alt]="slide.imageAlt"
           [attr.loading]="i === 0 ? 'eager' : imageLoading"
           class="absolute inset-0 w-full h-full object-cover" />
+        <!-- Mobile overlay ensures white text is readable on lighter background crops -->
+        <div class="absolute inset-0 bg-black/40 md:hidden"></div>
 
         <div class="relative z-10 h-full flex items-center">
           <div class="max-w-[1044px] mx-auto w-full px-4 md:px-0">
-            <div class="flex flex-col md:flex-row gap-[30px] items-center py-[112px] md:py-[48px]">
+            <div class="flex flex-col md:flex-row gap-[30px] items-center py-[80px] md:py-[48px]">
               <div class="flex flex-col gap-[35px] items-center md:items-start w-full md:w-[599px] md:shrink-0">
                 @if (slide.eyebrow) {
-                  <p class="font-montserrat font-bold text-[16px] leading-6 tracking-[0.1px] text-white uppercase m-0 text-center md:text-left">
+                  <p class="font-montserrat font-bold text-heading-sm text-white uppercase m-0 text-center md:text-left">
                     {{ slide.eyebrow }}
                   </p>
                 }
-                <h1 class="font-montserrat font-bold text-[40px] leading-[50px] md:text-[58px] md:leading-[80px] tracking-[0.2px] text-white uppercase m-0 text-center md:text-left">
+                <h1 class="font-montserrat font-bold text-heading-xl md:text-display text-white uppercase m-0 text-center md:text-left">
                   {{ slide.headline }}
                 </h1>
-                <p class="font-montserrat font-normal text-xl leading-[30px] tracking-[0.2px] text-[#FAFAFA] whitespace-pre-line m-0 text-center md:text-left">
+                <p class="font-montserrat font-normal text-heading-md text-surface whitespace-pre-line m-0 text-center md:text-left">
                   {{ slide.description }}
                 </p>
                 <button
                   type="button"
-                  class="bg-success hover:bg-[#27ac65] text-white font-montserrat font-bold text-2xl leading-8 tracking-[0.1px] px-10 py-[15px] rounded-[5px] border-0 cursor-pointer transition-colors duration-200"
+                  class="bg-success hover:bg-success-dark text-white font-montserrat font-bold text-heading-lg px-10 py-[15px] rounded-[5px] border-0 cursor-pointer transition-colors duration-200"
                   (click)="onCtaClick(slide)">
                   {{ slide.ctaLabel }}
                 </button>
               </div>
-              <!-- col-md-4: empty — model is part of bg image, hidden on mobile -->
               <div class="hidden md:block w-[415px] h-[280px] shrink-0"></div>
             </div>
           </div>
         </div>
       }
 
-      <!-- ── LAYOUT TYPE 1c: Full-cover image, left-aligned text, small typography + overlay (slide 7) ── -->
-      <!-- Figma desktop: node 3017:11603 | Figma mobile: node 3017:11595 -->
+      <!-- Full-cover image, left-aligned text, small typography with overlay -->
       @if (slide.imageUrl && !slide.centered && slide.smallText && !slide.productImageUrl) {
         <img
-          [src]="slide.imageUrl"
+          [attr.src]="getPreloadedImageSrc(i, slide.imageUrl)"
           [alt]="slide.imageAlt"
           [attr.loading]="i === 0 ? 'eager' : imageLoading"
           class="absolute inset-0 w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-[rgba(0,0,0,0.25)]"></div>
+        <div class="absolute inset-0 bg-black/25"></div>
 
         <div class="relative z-10 h-full flex items-center">
           <div class="max-w-[1050px] mx-auto w-full px-6 md:px-0">
             <div class="flex flex-col md:flex-row gap-[30px] items-center md:items-center py-[120px] md:py-[48px]">
               <div class="flex flex-col gap-[40px] md:gap-[16px] items-center md:items-start w-full md:w-[599px] md:shrink-0">
                 @if (slide.eyebrow) {
-                  <p class="font-montserrat font-bold text-[16px] leading-6 tracking-[0.1px] text-white uppercase m-0 text-center md:text-left">
+                  <p class="font-montserrat font-bold text-heading-sm text-white uppercase m-0 text-center md:text-left">
                     {{ slide.eyebrow }}
                   </p>
                 }
-                <h1 class="font-montserrat font-bold text-[40px] leading-[50px] md:text-[58px] md:leading-[80px] tracking-[0.2px] text-white uppercase m-0 text-center md:text-left">
+                <h1 class="font-montserrat font-bold text-heading-xl md:text-display text-white uppercase m-0 text-center md:text-left">
                   {{ slide.headline }}
                 </h1>
-                <p class="font-montserrat font-normal text-[14px] leading-5 tracking-[0.2px] text-white m-0 text-center md:text-left" style="max-width:376px">
+                <p class="font-montserrat font-normal text-body text-white m-0 text-center md:text-left" style="max-width:376px">
                   {{ slide.description }}
                 </p>
                 <button
                   type="button"
-                  class="bg-primary hover:bg-primary-dark text-white font-montserrat font-bold text-[14px] leading-[22px] tracking-[0.2px] px-10 py-[15px] rounded-[5px] border-0 cursor-pointer transition-colors duration-200"
+                  class="bg-primary hover:bg-primary-dark text-white font-montserrat font-bold text-btn px-10 py-[15px] rounded-[5px] border-0 cursor-pointer transition-colors duration-200"
                   (click)="onCtaClick(slide)">
                   {{ slide.ctaLabel }}
                 </button>
@@ -90,28 +90,26 @@
         </div>
       }
 
-      <!-- ── LAYOUT TYPE 1b: Full-cover image, centered text + overlay (slide 3) ── -->
-      <!-- Figma: node 3017:10947 — rgba(0,0,0,0.35) overlay, w-[701px] centered col -->
+      <!-- Full-cover image, centered text with dark overlay -->
       @if (slide.imageUrl && slide.centered) {
         <img
-          [src]="slide.imageUrl"
+          [attr.src]="getPreloadedImageSrc(i, slide.imageUrl)"
           [alt]="slide.imageAlt"
           [attr.loading]="i === 0 ? 'eager' : imageLoading"
           class="absolute inset-0 w-full h-full object-cover" />
-        <!-- Dark overlay (Figma: rgba(0,0,0,0.35)) -->
-        <div class="absolute inset-0 bg-[rgba(0,0,0,0.35)]"></div>
+        <div class="absolute inset-0 bg-black/35"></div>
 
         <div class="relative z-10 h-full flex items-center justify-center">
           <div class="w-full px-6 md:w-[701px] md:px-0 flex flex-col gap-[24px] items-center py-[112px] md:py-[40px]">
-            <h1 class="font-montserrat font-bold text-[40px] leading-[50px] md:text-[58px] md:leading-[80px] tracking-[0.2px] text-white uppercase text-center m-0">
+            <h1 class="font-montserrat font-bold text-heading-xl md:text-display text-white uppercase text-center m-0">
               {{ slide.headline }}
             </h1>
-            <p class="font-montserrat font-normal text-xl leading-[30px] tracking-[0.2px] text-white text-center whitespace-pre-line m-0">
+            <p class="font-montserrat font-normal text-heading-md text-white text-center whitespace-pre-line m-0">
               {{ slide.description }}
             </p>
             <button
               type="button"
-              class="bg-primary hover:bg-primary-dark text-white font-montserrat font-bold text-2xl leading-8 tracking-[0.1px] px-10 py-[15px] rounded-[5px] border-0 cursor-pointer transition-colors duration-200"
+              class="bg-primary hover:bg-primary-dark text-white font-montserrat font-bold text-heading-lg px-10 py-[15px] rounded-[5px] border-0 cursor-pointer transition-colors duration-200"
               (click)="onCtaClick(slide)">
               {{ slide.ctaLabel }}
             </button>
@@ -119,55 +117,48 @@
         </div>
       }
 
-      <!-- ── LAYOUT TYPE 2: Gradient card (light bg, dark text) ─── -->
-      <!-- Figma desktop: node 3017:10770 | Figma mobile: node 3017:10753 -->
+      <!-- Gradient card: light background, dark text -->
       @if (slide.bgGradient) {
-        <div class="absolute inset-0 overflow-hidden bg-gradient-to-r flex flex-col md:flex-row md:items-center"
+        <div class="absolute top-0 bottom-0 left-0 right-0 md:left-[30px] md:right-[30px] md:rounded-xl overflow-hidden bg-gradient-to-r flex flex-col md:flex-row md:items-center"
              [ngClass]="slide.bgGradient">
 
-          <!-- Text column: centered on mobile (pt-[80px]), left-aligned on desktop -->
           <div class="flex flex-col gap-[33px] md:gap-[30px] items-center md:items-start
                       pt-[80px] px-6 md:pt-0 md:px-0 md:pl-[206px]
                       w-full md:w-[548px] md:shrink-0 md:justify-center">
             @if (slide.eyebrow) {
-              <p class="font-montserrat font-bold text-[16px] leading-6 tracking-[0.1px] text-[#2a7cc7] uppercase m-0 text-center md:text-left">
+              <p class="font-montserrat font-bold text-heading-sm text-primary-medium uppercase m-0 text-center md:text-left">
                 {{ slide.eyebrow }}
               </p>
             }
-            <h1 class="font-montserrat font-bold text-[40px] leading-[50px] md:text-[58px] md:leading-[80px] tracking-[0.2px] text-title uppercase m-0 text-center md:text-left">
+            <h1 class="font-montserrat font-bold text-heading-xl md:text-display text-title uppercase m-0 text-center md:text-left">
               {{ slide.headline }}
             </h1>
-            <p class="font-montserrat font-normal text-xl leading-[30px] tracking-[0.2px] text-muted whitespace-pre-line m-0 text-center md:text-left">
+            <p class="font-montserrat font-normal text-heading-md text-muted whitespace-pre-line m-0 text-center md:text-left">
               {{ slide.description }}
             </p>
             <button
               type="button"
-              class="bg-primary hover:bg-primary-dark text-white font-montserrat font-bold text-2xl leading-8 tracking-[0.1px] px-10 py-[15px] rounded-[5px] border-0 cursor-pointer transition-colors duration-200"
+              class="bg-primary hover:bg-primary-dark text-white font-montserrat font-bold text-heading-lg px-10 py-[15px] rounded-[5px] border-0 cursor-pointer transition-colors duration-200"
               (click)="onCtaClick(slide)">
               {{ slide.ctaLabel }}
             </button>
           </div>
 
-          <!-- Image column: h-[453px] on mobile, full height on desktop -->
           <div class="relative w-full md:w-[697px] md:shrink-0 h-[453px] md:h-full overflow-hidden mt-[66px] md:mt-0">
-            <!-- Large white circle: 294px mobile (Figma: Ellipse26), 500px desktop -->
             <div class="absolute rounded-full bg-white md:hidden"
                  style="width:294px;height:294px;top:0;left:calc(50% - 112px);"></div>
             <div class="absolute rounded-full bg-white hidden md:block"
                  style="width:500px;height:500px;top:58px;left:123px;"></div>
-            <!-- Small white circle: 47px mobile, 80px desktop -->
             <div class="absolute rounded-full bg-white/70 md:hidden"
                  style="width:47px;height:47px;top:7px;left:0;"></div>
             <div class="absolute rounded-full bg-white/70 hidden md:block"
                  style="width:80px;height:80px;top:70px;left:63px;"></div>
-            <!-- Purple accent dot: 18px mobile, 31px desktop -->
-            <div class="absolute rounded-full bg-[#9370DB] md:hidden"
+            <div class="absolute rounded-full bg-slide-violet md:hidden"
                  style="width:18px;height:18px;top:151px;right:20px;"></div>
-            <div class="absolute rounded-full bg-[#9370DB] hidden md:block"
+            <div class="absolute rounded-full bg-slide-violet hidden md:block"
                  style="width:31px;height:31px;top:314px;left:635px;"></div>
-            <!-- Model image -->
             <img
-              [src]="slide.modelImageUrl"
+              [attr.src]="getPreloadedImageSrc(i, slide.modelImageUrl)"
               [alt]="slide.imageAlt"
               [attr.loading]="i === 0 ? 'eager' : imageLoading"
               class="absolute object-contain object-bottom h-full"
@@ -177,75 +168,70 @@
         </div>
       }
 
-      <!-- ── LAYOUT TYPE 4: White bg, flanking models, centered text, outlined CTA ── -->
-      <!-- Figma desktop: node 3017:11466 | Figma mobile: node 3017:11459 -->
+      <!-- White background, flanking model images, centered text -->
       @if (slide.leftModelUrl && slide.rightModelUrl) {
         <div class="absolute inset-0 bg-white overflow-hidden">
-          <!-- Left model: mobile 141×223px at left:-70px,top:127px | desktop 282×376px at left:60px,top:113px -->
-          <img [src]="slide.leftModelUrl" [alt]="slide.imageAlt"
+          <img [attr.src]="getPreloadedImageSrc(i, slide.leftModelUrl)" [alt]="slide.imageAlt"
                [attr.loading]="i === 0 ? 'eager' : imageLoading"
                class="absolute object-cover
                       w-[141px] h-[223px] left-[-70px] top-[127px]
                       md:w-[282px] md:h-[376px] md:left-[60px] md:top-[113px]" />
-          <!-- Right model: mobile 174px wide full-height strip at right:0 | desktop 513×608px -->
-          <img [src]="slide.rightModelUrl" [alt]="slide.imageAlt"
+          <img [attr.src]="getPreloadedImageSrc(i, slide.rightModelUrl)" [alt]="slide.imageAlt"
                [attr.loading]="i === 0 ? 'eager' : imageLoading"
                class="absolute object-cover right-0 top-0
                       w-[174px] h-full
                       md:w-[513px] md:h-[608px] md:top-[1px]" />
-          <!-- Center text column -->
           <div class="absolute inset-0 flex items-center justify-center">
             <div class="flex flex-col gap-[40px] md:gap-[24px] items-center
                         w-full px-6 md:w-[686px] md:px-0
                         py-[80px] md:py-[40px]">
               @if (slide.eyebrow) {
-                <p class="hidden md:block font-montserrat font-bold text-[16px] leading-6 tracking-[0.1px] text-[#23A6F0] m-0">{{ slide.eyebrow }}</p>
+                <p class="hidden md:block font-montserrat font-bold text-heading-sm text-primary m-0">{{ slide.eyebrow }}</p>
               }
-              <h1 class="font-montserrat font-bold text-[40px] leading-[50px] md:text-[58px] md:leading-[80px] tracking-[0.2px] text-title text-center whitespace-pre-line m-0">{{ slide.headline }}</h1>
-              <p class="font-montserrat font-normal text-xl leading-[30px] tracking-[0.2px] text-muted text-center m-0">{{ slide.description }}</p>
+              <h1 class="font-montserrat font-bold text-heading-xl md:text-display text-title text-center whitespace-pre-line m-0">{{ slide.headline }}</h1>
+              <p class="font-montserrat font-normal text-heading-md text-muted text-center m-0">{{ slide.description }}</p>
               <button type="button"
-                class="bg-transparent border border-[#23A6F0] text-[#23A6F0] font-montserrat font-bold text-[14px] leading-[22px] tracking-[0.2px] px-10 py-[15px] rounded-[5px] cursor-pointer hover:bg-[#23A6F0] hover:text-white transition-colors duration-200"
+                class="bg-transparent border border-primary text-primary font-montserrat font-bold text-btn px-10 py-[15px] rounded-[5px] cursor-pointer hover:bg-primary hover:text-white transition-colors duration-200"
                 (click)="onCtaClick(slide)">{{ slide.ctaLabel }}</button>
             </div>
           </div>
         </div>
       }
 
-      <!-- ── LAYOUT TYPE 3: Category cards grid (slide 5) ─────── -->
-      <!-- Figma desktop: node 3017:11275 | Figma mobile: node 3017:11236 -->
+      <!-- Category cards grid -->
       @if (slide.categoryCards) {
 
-        <!-- Mobile: 4 cards stacked vertically, scrollable (Figma: 300px each, gap-[15px]) -->
+        <!-- Mobile: scrollable card stack -->
         <div class="md:hidden absolute inset-0 bg-white overflow-y-auto">
           <div class="flex flex-col gap-[15px] p-[24px]">
             @for (card of slide.categoryCards; track card.title; let ci = $index) {
               <div class="relative h-[300px] w-full overflow-hidden bg-white shrink-0">
-                <img [src]="card.imageUrl" [alt]="card.imageAlt"
+                <img [attr.src]="getPreloadedImageSrc(i, card.imageUrl)" [alt]="card.imageAlt"
                      [attr.loading]="i === 0 ? 'eager' : imageLoading"
                      class="absolute inset-0 w-full h-full object-cover" />
-                <div class="absolute inset-0 flex flex-col gap-[5px] items-start justify-center p-[24px]">
-                  <p class="font-montserrat font-bold text-[14px] leading-6 tracking-[0.2px] text-[#2DC071] m-0">{{ card.itemCount }}</p>
-                  <p class="font-montserrat font-bold text-[24px] leading-8 tracking-[0.1px] text-title m-0">{{ card.title }}</p>
-                  <p class="font-montserrat font-bold text-[14px] leading-6 tracking-[0.2px] text-title m-0">Read More</p>
+                <div class="absolute inset-0 flex flex-col gap-[5px] items-start justify-start pt-[24px] px-[24px]">
+                  <p class="font-montserrat font-bold text-heading-xs text-success m-0">{{ card.itemCount }}</p>
+                  <p class="font-montserrat font-bold text-heading-lg text-title m-0">{{ card.title }}</p>
+                  <p class="font-montserrat font-bold text-heading-xs text-title m-0">Read More</p>
                 </div>
               </div>
             }
           </div>
         </div>
 
-        <!-- Desktop: asymmetric grid (big left card + 3 right) -->
+        <!-- Desktop: asymmetric grid -->
         <div class="hidden md:flex absolute inset-0 bg-white items-center justify-center">
           <div class="flex gap-[15px] items-stretch h-[616px] max-w-[1146px] w-full mx-auto">
 
-            <!-- Big left card (Figma: w-[452px] h-[616px]) -->
+            <!-- Big left card -->
             <div class="relative w-[452px] shrink-0 overflow-hidden bg-white">
-              <img [src]="slide.categoryCards[0].imageUrl" [alt]="slide.categoryCards[0].imageAlt"
+              <img [attr.src]="getPreloadedImageSrc(i, slide.categoryCards[0].imageUrl)" [alt]="slide.categoryCards[0].imageAlt"
                    [attr.loading]="i === 0 ? 'eager' : imageLoading"
                    class="absolute inset-0 w-full h-full object-cover" />
-              <div class="absolute inset-0 flex flex-col gap-[5px] items-start justify-center p-[24px]">
-                <p class="font-montserrat font-bold text-[14px] leading-6 tracking-[0.2px] text-[#2DC071] m-0">{{ slide.categoryCards[0].itemCount }}</p>
-                <h2 class="font-montserrat font-bold text-[40px] leading-[50px] tracking-[0.2px] text-title m-0">{{ slide.categoryCards[0].title }}</h2>
-                <p class="font-montserrat font-bold text-[14px] leading-6 tracking-[0.2px] text-title m-0">Read More</p>
+              <div class="absolute inset-0 flex flex-col gap-[5px] items-start justify-start pt-[24px] px-[24px]">
+                <p class="font-montserrat font-bold text-heading-xs text-success m-0">{{ slide.categoryCards[0].itemCount }}</p>
+                <h2 class="font-montserrat font-bold text-heading-xl text-title m-0">{{ slide.categoryCards[0].title }}</h2>
+                <p class="font-montserrat font-bold text-heading-xs text-title m-0">Read More</p>
               </div>
             </div>
 
@@ -253,36 +239,36 @@
             <div class="flex flex-col gap-[15px] flex-1">
               <!-- Top card -->
               <div class="relative w-full h-[300px] shrink-0 overflow-hidden bg-white">
-                <img [src]="slide.categoryCards[1].imageUrl" [alt]="slide.categoryCards[1].imageAlt"
+                <img [attr.src]="getPreloadedImageSrc(i, slide.categoryCards[1].imageUrl)" [alt]="slide.categoryCards[1].imageAlt"
                      [attr.loading]="i === 0 ? 'eager' : imageLoading"
                      class="absolute inset-0 w-full h-full object-cover" />
-                <div class="absolute inset-0 flex flex-col gap-[5px] items-start justify-center p-[24px]">
-                  <p class="font-montserrat font-bold text-[14px] leading-6 tracking-[0.2px] text-[#2DC071] m-0">{{ slide.categoryCards[1].itemCount }}</p>
-                  <h3 class="font-montserrat font-bold text-[24px] leading-8 tracking-[0.1px] text-title m-0">{{ slide.categoryCards[1].title }}</h3>
-                  <p class="font-montserrat font-bold text-[14px] leading-6 tracking-[0.2px] text-title m-0">Read More</p>
+                <div class="absolute inset-0 flex flex-col gap-[5px] items-start justify-start pt-[24px] px-[24px]">
+                  <p class="font-montserrat font-bold text-heading-xs text-success m-0">{{ slide.categoryCards[1].itemCount }}</p>
+                  <h3 class="font-montserrat font-bold text-heading-lg text-title m-0">{{ slide.categoryCards[1].title }}</h3>
+                  <p class="font-montserrat font-bold text-heading-xs text-title m-0">Read More</p>
                 </div>
               </div>
 
               <!-- Bottom row: 2 cards side by side -->
               <div class="flex gap-[16px] flex-1">
                 <div class="relative flex-1 overflow-hidden bg-white">
-                  <img [src]="slide.categoryCards[2].imageUrl" [alt]="slide.categoryCards[2].imageAlt"
+                  <img [attr.src]="getPreloadedImageSrc(i, slide.categoryCards[2].imageUrl)" [alt]="slide.categoryCards[2].imageAlt"
                        [attr.loading]="i === 0 ? 'eager' : imageLoading"
                        class="absolute inset-0 w-full h-full object-cover" />
-                  <div class="absolute inset-0 flex flex-col gap-[5px] items-start justify-center p-[24px]">
-                    <p class="font-montserrat font-bold text-[14px] leading-6 tracking-[0.2px] text-[#2DC071] m-0">{{ slide.categoryCards[2].itemCount }}</p>
-                    <h3 class="font-montserrat font-bold text-[24px] leading-8 tracking-[0.1px] text-title m-0">{{ slide.categoryCards[2].title }}</h3>
-                    <p class="font-montserrat font-bold text-[14px] leading-6 tracking-[0.2px] text-title m-0">Read More</p>
+                  <div class="absolute inset-0 flex flex-col gap-[5px] items-start justify-start pt-[24px] px-[24px]">
+                    <p class="font-montserrat font-bold text-heading-xs text-success m-0">{{ slide.categoryCards[2].itemCount }}</p>
+                    <h3 class="font-montserrat font-bold text-heading-lg text-title m-0">{{ slide.categoryCards[2].title }}</h3>
+                    <p class="font-montserrat font-bold text-heading-xs text-title m-0">Read More</p>
                   </div>
                 </div>
                 <div class="relative flex-1 overflow-hidden bg-white">
-                  <img [src]="slide.categoryCards[3].imageUrl" [alt]="slide.categoryCards[3].imageAlt"
+                  <img [attr.src]="getPreloadedImageSrc(i, slide.categoryCards[3].imageUrl)" [alt]="slide.categoryCards[3].imageAlt"
                        [attr.loading]="i === 0 ? 'eager' : imageLoading"
                        class="absolute inset-0 w-full h-full object-cover" />
-                  <div class="absolute inset-0 flex flex-col gap-[5px] items-start justify-center p-[24px]">
-                    <p class="font-montserrat font-bold text-[14px] leading-6 tracking-[0.2px] text-[#2DC071] m-0">{{ slide.categoryCards[3].itemCount }}</p>
-                    <h3 class="font-montserrat font-bold text-[24px] leading-8 tracking-[0.1px] text-title m-0">{{ slide.categoryCards[3].title }}</h3>
-                    <p class="font-montserrat font-bold text-[14px] leading-6 tracking-[0.2px] text-title m-0">Read More</p>
+                  <div class="absolute inset-0 flex flex-col gap-[5px] items-start justify-start pt-[24px] px-[24px]">
+                    <p class="font-montserrat font-bold text-heading-xs text-success m-0">{{ slide.categoryCards[3].itemCount }}</p>
+                    <h3 class="font-montserrat font-bold text-heading-lg text-title m-0">{{ slide.categoryCards[3].title }}</h3>
+                    <p class="font-montserrat font-bold text-heading-xs text-title m-0">Read More</p>
                   </div>
                 </div>
               </div>
@@ -292,61 +278,81 @@
         </div>
       }
 
-      <!-- ── LAYOUT TYPE 5: Blue gradient bg, left text, right product image, pill CTA + feature cards (slide 8) ── -->
-      <!-- Figma desktop: node 3017:11763 | Figma mobile: node 3017:11733 -->
+      <!-- Blue gradient background, product image, feature cards -->
       @if (slide.productImageUrl && !slide.imageUrl) {
-        <!-- Slide wrapper: positioning context for both gradient and overlapping cards -->
-        <div class="absolute inset-0">
+        <div class="absolute inset-0 overflow-hidden">
 
-          <!-- Gradient background layer (overflow-hidden only here, so cards+shadow outside are not clipped) -->
-          <div class="absolute inset-0 overflow-hidden"
-               style="background: linear-gradient(to right, #0052d4, #4364f7, #6fb1fc)">
-            <div class="absolute inset-0 bg-[rgba(0,0,0,0.5)]"></div>
+          <!-- Mobile: scrollable (text, product image, feature cards) -->
+          <div class="md:hidden absolute inset-0 overflow-y-auto">
+            <div class="bg-gradient-to-r from-slide-gradient-from via-slide-gradient-via to-slide-gradient-to">
+              <div class="flex flex-col gap-[35px] items-center pt-[80px] pb-[35px] px-6">
+                @if (slide.eyebrow) {
+                  <p class="font-montserrat font-bold text-heading-sm text-white uppercase m-0 text-center">{{ slide.eyebrow }}</p>
+                }
+                <h1 class="font-montserrat font-bold text-heading-xl text-white m-0 text-center">{{ slide.headline }}</h1>
+                <p class="font-montserrat font-normal text-heading-md text-white m-0 text-center whitespace-pre-line">{{ slide.description }}</p>
+                <button
+                  type="button"
+                  class="bg-transparent border border-white text-white font-montserrat font-bold text-btn px-9 py-[10px] rounded-[37px] cursor-pointer hover:bg-white hover:text-title transition-colors duration-200"
+                  (click)="onCtaClick(slide)">{{ slide.ctaLabel }}</button>
+              </div>
+              <img [attr.src]="getPreloadedImageSrc(i, slide.productImageUrl)" [alt]="slide.imageAlt"
+                   [attr.loading]="i === 0 ? 'eager' : imageLoading"
+                   class="w-full object-contain" />
+              @if (slide.featureCards && slide.featureCards.length) {
+                <div class="flex flex-col px-[42px] py-[30px]">
+                  @for (card of slide.featureCards; track $index) {
+                    <div class="bg-white flex flex-col gap-[10px] items-center px-[40px] py-[35px]">
+                      <img [attr.src]="getPreloadedImageSrc(i, card.iconUrl)" [alt]="card.title"
+                           [attr.loading]="i === 0 ? 'eager' : imageLoading"
+                           class="w-[48px] object-contain" style="height:39.5px" />
+                      <p class="font-montserrat font-bold text-heading-lg text-title text-center m-0">{{ card.title }}</p>
+                      <p class="font-montserrat font-normal text-body text-muted text-center m-0">{{ card.description }}</p>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
           </div>
 
-          <!-- Text + product image: centered, with bottom padding to clear the overlapping cards panel -->
-          <div class="relative z-10 h-full flex items-center">
-            <div class="max-w-[1046px] mx-auto w-full px-6 md:px-0">
-              <div class="flex flex-col md:flex-row gap-[30px] items-center py-[40px] md:py-0 md:pb-[185px]">
+          <!-- Desktop: gradient background -->
+          <div class="hidden md:block absolute inset-0 bg-gradient-to-r from-slide-gradient-from via-slide-gradient-via to-slide-gradient-to"></div>
 
-                <!-- Text column: centered on mobile, left-aligned on desktop -->
-                <div class="flex flex-col gap-[35px] md:gap-[21px] items-center md:items-start w-full md:w-[509px] md:shrink-0">
+          <!-- Desktop: text and product image -->
+          <div class="hidden md:flex relative z-10 h-full items-center">
+            <div class="max-w-[1046px] mx-auto w-full">
+              <div class="flex flex-row gap-[30px] items-center pb-[185px]">
+                <div class="flex flex-col gap-[21px] items-start w-[509px] shrink-0">
                   @if (slide.eyebrow) {
-                    <p class="font-montserrat font-bold text-[16px] leading-6 tracking-[0.1px] text-white uppercase m-0 text-center md:text-left">{{ slide.eyebrow }}</p>
+                    <p class="font-montserrat font-bold text-heading-sm text-white uppercase m-0">{{ slide.eyebrow }}</p>
                   }
-                  <h1 class="font-montserrat font-bold text-[40px] leading-[50px] md:text-[58px] md:leading-[80px] tracking-[0.2px] text-white m-0 text-center md:text-left">{{ slide.headline }}</h1>
-                  <p class="font-montserrat font-normal text-xl leading-[30px] tracking-[0.2px] text-white m-0 text-center md:text-left">{{ slide.description }}</p>
-                  <!-- Pill-shaped outlined white CTA -->
+                  <h1 class="font-montserrat font-bold text-display text-white m-0">{{ slide.headline }}</h1>
+                  <p class="font-montserrat font-normal text-heading-md text-white m-0 whitespace-pre-line">{{ slide.description }}</p>
                   <button
                     type="button"
-                    class="bg-transparent border border-white text-white font-montserrat font-bold text-[14px] leading-[22px] tracking-[0.2px] px-9 py-[15px] rounded-[37px] cursor-pointer hover:bg-white hover:text-title transition-colors duration-200"
+                    class="bg-transparent border border-white text-white font-montserrat font-bold text-btn px-9 py-[15px] rounded-[37px] cursor-pointer hover:bg-white hover:text-title transition-colors duration-200"
                     (click)="onCtaClick(slide)">{{ slide.ctaLabel }}</button>
                 </div>
-
-                <!-- Product image -->
-                <div class="flex items-center justify-center md:w-[510px] md:shrink-0">
-                  <img [src]="slide.productImageUrl" [alt]="slide.imageAlt"
+                <div class="flex items-center justify-center w-[510px] shrink-0">
+                  <img [attr.src]="getPreloadedImageSrc(i, slide.productImageUrl)" [alt]="slide.imageAlt"
                        [attr.loading]="i === 0 ? 'eager' : imageLoading"
-                       class="object-contain w-[260px] md:w-[443px] md:h-[453px]" />
+                       class="object-contain w-[443px] h-[453px]" />
                 </div>
-
               </div>
             </div>
           </div>
 
-          <!-- Feature cards: desktop only (Figma mobile: node 3017:11733 has no cards)
-               absolute bottom-0, overlapping the gradient with upward drop-shadow -->
+          <!-- Desktop: feature cards at bottom -->
           @if (slide.featureCards && slide.featureCards.length) {
-            <div class="hidden md:block absolute bottom-0 left-0 right-0 z-20 bg-white
-                        shadow-[0_-13px_19px_rgba(0,0,0,0.07)]">
-              <div class="flex gap-[30px] items-stretch justify-center px-0">
+            <div class="hidden md:block absolute bottom-0 left-[110px] right-[110px] z-20 bg-white shadow-card-lift">
+              <div class="flex gap-[30px] items-stretch justify-center">
                 @for (card of slide.featureCards; track $index) {
                   <div class="flex flex-col gap-[10px] items-center px-[40px] py-[35px] w-[328px] shrink-0">
-                    <img [src]="card.iconUrl" [alt]="card.title"
+                    <img [attr.src]="getPreloadedImageSrc(i, card.iconUrl)" [alt]="card.title"
                          [attr.loading]="i === 0 ? 'eager' : imageLoading"
                          class="w-[48px] object-contain" style="height:39.5px" />
-                    <p class="font-montserrat font-bold text-[24px] leading-8 tracking-[0.1px] text-title text-center m-0">{{ card.title }}</p>
-                    <p class="font-montserrat font-normal text-[14px] leading-5 tracking-[0.2px] text-muted text-center m-0">{{ card.description }}</p>
+                    <p class="font-montserrat font-bold text-heading-lg text-title text-center m-0">{{ card.title }}</p>
+                    <p class="font-montserrat font-normal text-body text-muted text-center m-0">{{ card.description }}</p>
                   </div>
                 }
               </div>
@@ -356,36 +362,34 @@
         </div>
       }
 
-      <!-- ── LAYOUT TYPE 6: Split-screen — left bg photo + text overlay, right model photo (slide 9) ── -->
-      <!-- Figma desktop: node 3017:13033 | Figma mobile: node 3017:13026 -->
+      <!-- Split-screen: left background photo with text overlay, right model photo -->
       @if (slide.splitLeftUrl && slide.splitRightUrl) {
         <div class="absolute inset-0">
 
           <!-- Left background: full-screen on mobile, left half on desktop -->
-          <img [src]="slide.splitLeftUrl" [alt]="slide.imageAlt"
+          <img [attr.src]="getPreloadedImageSrc(i, slide.splitLeftUrl)" [alt]="slide.imageAlt"
                [attr.loading]="i === 0 ? 'eager' : imageLoading"
                class="absolute inset-0 w-full h-full object-cover md:w-1/2" />
 
-          <!-- Right model photo: hidden on mobile (Figma mobile: no model) -->
+          <!-- Right model photo: desktop only -->
           <div class="hidden md:block absolute right-0 top-0 w-1/2 h-full overflow-hidden">
-            <img [src]="slide.splitRightUrl" [alt]="slide.imageAlt"
+            <img [attr.src]="getPreloadedImageSrc(i, slide.splitRightUrl)" [alt]="slide.imageAlt"
                  [attr.loading]="i === 0 ? 'eager' : imageLoading"
                  class="absolute inset-0 w-full h-full object-cover object-top" />
           </div>
 
-          <!-- Text overlay: centered on mobile, left-aligned on desktop (left half) -->
+          <!-- Text overlay -->
           <div class="absolute inset-0 md:w-1/2 flex items-center justify-center md:justify-start
                       px-6 md:px-[80px]">
             <div class="flex flex-col gap-[40px] md:gap-[24px] items-center md:items-start py-[80px] md:py-[40px]">
               @if (slide.eyebrow) {
-                <p class="font-montserrat font-bold text-[16px] leading-6 tracking-[0.1px] text-white m-0 text-center md:text-left">{{ slide.eyebrow }}</p>
+                <p class="font-montserrat font-bold text-heading-sm text-white m-0 text-center md:text-left">{{ slide.eyebrow }}</p>
               }
-              <h1 class="font-montserrat font-bold text-[40px] leading-[50px] md:text-[58px] md:leading-[80px] tracking-[0.2px] text-white text-center md:text-left m-0">{{ slide.headline }}</h1>
-              <p class="font-montserrat font-normal text-xl leading-[30px] tracking-[0.2px] text-white text-center md:text-left m-0">{{ slide.description }}</p>
-              <!-- Rectangular outlined CTA (Figma: border-[#FAFAFA] rounded-[5px]) -->
+              <h1 class="font-montserrat font-bold text-heading-xl md:text-display text-white text-center md:text-left m-0">{{ slide.headline }}</h1>
+              <p class="font-montserrat font-normal text-heading-md text-white text-center md:text-left m-0">{{ slide.description }}</p>
               <button
                 type="button"
-                class="bg-transparent border border-[#FAFAFA] text-[#FAFAFA] font-montserrat font-bold text-[14px] leading-[22px] tracking-[0.2px] px-10 py-[15px] rounded-[5px] cursor-pointer hover:bg-white hover:text-title transition-colors duration-200"
+                class="bg-transparent border border-surface text-surface font-montserrat font-bold text-btn px-10 py-[15px] rounded-[5px] cursor-pointer hover:bg-white hover:text-title transition-colors duration-200"
                 (click)="onCtaClick(slide)">{{ slide.ctaLabel }}</button>
             </div>
           </div>
@@ -393,51 +397,70 @@
         </div>
       }
 
-      <!-- ── LAYOUT TYPE 7: Full-cover photo bg, right scene image, left text, pill CTA (slide 10) ── -->
-      <!-- Figma: node 3017:13507 — full-cover photo, justify-end row, right scene w-[657px] h-[585px] -->
+      <!-- Full-cover background photo, right scene image, left text -->
       @if (slide.productImageUrl && slide.imageUrl) {
         <div class="absolute inset-0 overflow-hidden">
-          <!-- Full-cover background photo -->
-          <img [src]="slide.imageUrl" [alt]="slide.imageAlt"
+          <img [attr.src]="getPreloadedImageSrc(i, slide.imageUrl)" [alt]="slide.imageAlt"
                [attr.loading]="i === 0 ? 'eager' : imageLoading"
                class="absolute inset-0 w-full h-full object-cover" />
+          <!-- Mobile overlay for text readability -->
+          <div class="absolute inset-0 bg-black/40 md:hidden"></div>
 
-          <div class="relative z-10 h-full flex items-center">
+          <!-- Mobile layout: text top, product image bottom -->
+          <div class="md:hidden relative z-10 h-full flex flex-col items-center pt-[80px] px-6">
+            <div class="flex flex-col gap-[35px] items-center w-full">
+              @if (slide.eyebrow) {
+                <p class="font-montserrat font-bold text-heading-sm text-white uppercase m-0 text-center">{{ slide.eyebrow }}</p>
+              }
+              <h1 class="font-montserrat font-bold text-heading-xl text-white m-0 text-center">{{ slide.headline }}</h1>
+              <p class="font-montserrat font-normal text-heading-md text-white m-0 text-center whitespace-pre-line">{{ slide.description }}</p>
+              <button
+                type="button"
+                class="bg-transparent border border-white text-white font-montserrat font-bold text-btn px-9 py-[10px] rounded-[37px] cursor-pointer hover:bg-white hover:text-title transition-colors duration-200"
+                (click)="onCtaClick(slide)">{{ slide.ctaLabel }}</button>
+            </div>
+            <!-- Product image fills remaining space, anchored to bottom -->
+            <div class="flex-1 flex items-end justify-center w-full">
+              <img [attr.src]="getPreloadedImageSrc(i, slide.productImageUrl)" [alt]="slide.imageAlt"
+                   [attr.loading]="i === 0 ? 'eager' : imageLoading"
+                   class="object-contain object-bottom w-full max-w-[360px]" />
+            </div>
+          </div>
+
+          <!-- Desktop layout -->
+          <div class="hidden md:flex relative z-10 h-full items-center">
             <div class="max-w-[1424px] mx-auto w-full px-4">
               <div class="flex gap-[30px] items-start justify-end">
-
-                <!-- Left text column (Figma: w-[509px], gap-[21px], pt-[90px]) -->
+                <!-- Left text column -->
                 <div class="flex flex-col gap-[21px] items-start w-[509px] shrink-0 pt-[90px]">
                   @if (slide.eyebrow) {
-                    <p class="font-montserrat font-bold text-[16px] leading-6 tracking-[0.1px] text-white uppercase m-0">{{ slide.eyebrow }}</p>
+                    <p class="font-montserrat font-bold text-heading-sm text-white uppercase m-0">{{ slide.eyebrow }}</p>
                   }
-                  <h1 class="font-montserrat font-bold text-[58px] leading-[80px] tracking-[0.2px] text-white m-0">{{ slide.headline }}</h1>
-                  <p class="font-montserrat font-normal text-xl leading-[30px] tracking-[0.2px] text-white whitespace-pre-line m-0">{{ slide.description }}</p>
-                  <!-- Pill-shaped outlined white CTA (Figma: rounded-[37px] border-white) -->
+                  <h1 class="font-montserrat font-bold text-display text-white m-0">{{ slide.headline }}</h1>
+                  <p class="font-montserrat font-normal text-heading-md text-white whitespace-pre-line m-0">{{ slide.description }}</p>
                   <button
                     type="button"
-                    class="bg-transparent border border-white text-white font-montserrat font-bold text-[14px] leading-[22px] tracking-[0.2px] px-9 py-[15px] rounded-[37px] cursor-pointer hover:bg-white hover:text-title transition-colors duration-200"
+                    class="bg-transparent border border-white text-white font-montserrat font-bold text-btn px-9 py-[15px] rounded-[37px] cursor-pointer hover:bg-white hover:text-title transition-colors duration-200"
                     (click)="onCtaClick(slide)">{{ slide.ctaLabel }}</button>
                 </div>
-
-                <!-- Right scene image (Figma: col w-[728px], image w-[657px] h-[585px]) -->
+                <!-- Right scene image -->
                 <div class="flex items-end justify-center w-[728px] shrink-0 h-full">
-                  <img [src]="slide.productImageUrl" [alt]="slide.imageAlt"
+                  <img [attr.src]="getPreloadedImageSrc(i, slide.productImageUrl)" [alt]="slide.imageAlt"
                        [attr.loading]="i === 0 ? 'eager' : imageLoading"
                        class="object-cover object-bottom"
                        style="width:657px;height:585px;" />
                 </div>
-
               </div>
             </div>
           </div>
+
         </div>
       }
 
     </div>
   }
 
-  <!-- ── Prev arrow (Figma: left-[39px]) ───────────────────────── -->
+  <!-- Previous slide -->
   <button
     type="button"
     (click)="prev()"
@@ -449,7 +472,7 @@
     </svg>
   </button>
 
-  <!-- ── Next arrow (Figma: right ~60px) ───────────────────────── -->
+  <!-- Next slide -->
   <button
     type="button"
     (click)="next()"
@@ -461,7 +484,7 @@
     </svg>
   </button>
 
-  <!-- ── Indicators (Figma: two white pills, bottom-12, gap-[1px]) -->
+  <!-- Slide indicators -->
   <div
     role="tablist"
     aria-label="Slide indicators"
@@ -480,4 +503,3 @@
   </div>
 
 </section>
-

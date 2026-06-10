@@ -1,0 +1,356 @@
+﻿<footer class="block w-full" aria-label="Site footer">
+
+  @switch (variant) {
+
+    <!-- â”€â”€ four-col â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    @case ('four-col') {
+      <div class="bg-white">
+        <div class="mx-auto flex w-full max-w-[1050px] flex-col px-6 py-16 md:px-8 md:py-20">
+          <div class="grid gap-x-[30px] gap-y-10 md:grid-cols-2 xl:grid-cols-[238px_241px_240px_128px]">
+            <section class="flex flex-col items-start gap-[25px]">
+              <h2 class="footer-heading">{{ contactTitle }}</h2>
+              <div class="footer-copy">
+                @for (line of contactLines; track line) {
+                  <p>{{ line }}</p>
+                }
+              </div>
+              <div class="flex items-center gap-5 text-primary" aria-label="Social links">
+                @for (s of socialLinks; track s.label) {
+                  <a [href]="s.href" [attr.aria-label]="s.label" class="footer-social-link">
+                    <ng-container [ngTemplateOutlet]="socialIconTpl" [ngTemplateOutletContext]="{ $implicit: s.icon }"></ng-container>
+                  </a>
+                }
+              </div>
+            </section>
+            @for (group of linkGroups; track group.title) {
+              <section class="flex flex-col items-start gap-5">
+                <h2 class="footer-heading">{{ group.title }}</h2>
+                <ul class="flex flex-col items-start gap-[10px]" role="list">
+                  @for (link of group.links; track link.label) {
+                    <li><a [href]="link.href" class="footer-link">{{ link.label }}</a></li>
+                  }
+                </ul>
+              </section>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="bg-surface">
+        <div class="mx-auto flex min-h-[76px] w-full max-w-[1050px] items-center justify-center px-6 py-[25px] md:px-8">
+          <p class="footer-legal">{{ legalText }}</p>
+        </div>
+      </div>
+    }
+
+    <!-- â”€â”€ three-col â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    @case ('three-col') {
+      <div class="bg-white">
+        <div class="mx-auto flex w-full max-w-[1050px] flex-col px-6 py-16 md:px-8 md:py-20">
+          <div class="grid gap-x-[30px] gap-y-10 md:grid-cols-2 xl:grid-cols-3">
+            <section class="flex flex-col items-start gap-[25px]">
+              <h2 class="footer-heading">{{ contactTitle }}</h2>
+              <div class="footer-copy">
+                @for (line of contactLines; track line) {
+                  <p>{{ line }}</p>
+                }
+              </div>
+              <div class="flex items-center gap-5 text-primary" aria-label="Social links">
+                @for (s of socialLinks; track s.label) {
+                  <a [href]="s.href" [attr.aria-label]="s.label" class="footer-social-link">
+                    <ng-container [ngTemplateOutlet]="socialIconTpl" [ngTemplateOutletContext]="{ $implicit: s.icon }"></ng-container>
+                  </a>
+                }
+              </div>
+            </section>
+            @for (group of linkGroups; track group.title) {
+              <section class="flex flex-col items-start gap-5">
+                <h2 class="footer-heading">{{ group.title }}</h2>
+                <ul class="flex flex-col items-start gap-[10px]" role="list">
+                  @for (link of group.links; track link.label) {
+                    <li><a [href]="link.href" class="footer-link">{{ link.label }}</a></li>
+                  }
+                </ul>
+              </section>
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- â”€â”€ dark â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    @case ('dark') {
+      <div class="bg-primary-medium">
+        <div class="mx-auto flex w-full max-w-[1050px] flex-col px-6 py-16 md:px-8 md:py-20">
+          <div class="grid gap-x-[30px] gap-y-10 md:grid-cols-2 xl:grid-cols-3">
+            <section class="flex flex-col items-start gap-[25px]">
+              <h2 class="footer-heading text-white">{{ contactTitle }}</h2>
+              <div class="footer-copy text-white/70">
+                @for (line of contactLines; track line) {
+                  <p>{{ line }}</p>
+                }
+              </div>
+              <div class="flex items-center gap-5 text-white" aria-label="Social links">
+                @for (s of socialLinks; track s.label) {
+                  <a [href]="s.href" [attr.aria-label]="s.label" class="footer-social-link">
+                    <ng-container [ngTemplateOutlet]="socialIconTpl" [ngTemplateOutletContext]="{ $implicit: s.icon }"></ng-container>
+                  </a>
+                }
+              </div>
+            </section>
+            @for (group of linkGroups; track group.title) {
+              <section class="flex flex-col items-start gap-5">
+                <h2 class="footer-heading text-white">{{ group.title }}</h2>
+                <ul class="flex flex-col items-start gap-[10px]" role="list">
+                  @for (link of group.links; track link.label) {
+                    <li><a [href]="link.href" class="footer-link-dark">{{ link.label }}</a></li>
+                  }
+                </ul>
+              </section>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/20 bg-primary-medium">
+        <div class="mx-auto flex min-h-[76px] w-full max-w-[1050px] items-center justify-center px-6 py-[25px] md:px-8">
+          <p class="footer-legal text-white/70">{{ legalText }}</p>
+        </div>
+      </div>
+    }
+
+    <!-- â”€â”€ contact-cta â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    @case ('contact-cta') {
+      <!-- Top CTA banner -->
+      <div class="bg-surface">
+        <div class="mx-auto flex w-full max-w-[1050px] flex-wrap items-center justify-between gap-6 px-6 py-[50px] md:px-8">
+          <div class="flex flex-col gap-2">
+            <h2 class="footer-cta-heading">{{ ctaBanner?.headline }}</h2>
+            @if (ctaBanner?.subline) {
+              <p class="footer-copy">{{ ctaBanner!.subline }}</p>
+            }
+          </div>
+          <a [href]="ctaBanner?.buttonHref || '#'" class="footer-cta-btn">{{ ctaBanner?.buttonText }}</a>
+        </div>
+      </div>
+      <!-- 5-column nav + contact details -->
+      <div class="bg-white">
+        <div class="mx-auto w-full max-w-[1050px] px-6 py-16 md:px-8 md:py-20">
+          <div class="grid gap-x-[30px] gap-y-10 md:grid-cols-2 xl:grid-cols-5">
+            @for (group of linkGroups; track group.title) {
+              <section class="flex flex-col items-start gap-5">
+                <h2 class="footer-heading">{{ group.title }}</h2>
+                <ul class="flex flex-col items-start gap-[10px]" role="list">
+                  @for (link of group.links; track link.label) {
+                    <li><a [href]="link.href" class="footer-link">{{ link.label }}</a></li>
+                  }
+                </ul>
+              </section>
+            }
+            <section class="flex flex-col items-start gap-5">
+              <h2 class="footer-heading">{{ contactTitle || 'Get In Touch' }}</h2>
+              <ul class="flex flex-col items-start gap-4" role="list">
+                @for (detail of contactDetails; track detail.text) {
+                  <li class="footer-contact-item">
+                    <span class="footer-contact-icon">
+                      <ng-container [ngTemplateOutlet]="contactIconTpl" [ngTemplateOutletContext]="{ $implicit: detail.icon }"></ng-container>
+                    </span>
+                    <span class="footer-copy">{{ detail.text }}</span>
+                  </li>
+                }
+              </ul>
+            </section>
+          </div>
+        </div>
+      </div>
+      <!-- Bottom bar: copyright + social -->
+      <div class="bg-surface">
+        <div class="mx-auto flex min-h-[76px] w-full max-w-[1050px] items-center justify-between px-6 py-[25px] md:px-8">
+          <p class="footer-legal">{{ legalText }}</p>
+          <div class="flex items-center gap-5 text-primary" aria-label="Social links">
+            @for (s of socialLinks; track s.label) {
+              <a [href]="s.href" [attr.aria-label]="s.label" class="footer-social-link">
+                <ng-container [ngTemplateOutlet]="socialIconTpl" [ngTemplateOutletContext]="{ $implicit: s.icon }"></ng-container>
+              </a>
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- â”€â”€ feature-cards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    @case ('feature-cards') {
+      <!-- Top feature cards -->
+      <div class="bg-surface">
+        <div class="mx-auto w-full max-w-[1050px] px-6 py-16 md:px-8 md:py-20">
+          <div class="grid grid-cols-2 gap-[30px] xl:grid-cols-4">
+            @for (card of featureCards; track card.title + $index) {
+              <div class="footer-feature-card">
+                <div class="footer-feature-icon" aria-hidden="true">
+                  <svg class="size-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                </div>
+                <div class="flex flex-col gap-[10px]">
+                  <h3 class="footer-feature-title">{{ card.title }}</h3>
+                  <p class="footer-copy">{{ card.description }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+      <!-- 5-column nav + contact details -->
+      <div class="bg-white">
+        <div class="mx-auto w-full max-w-[1050px] px-6 py-16 md:px-8 md:py-20">
+          <div class="grid gap-x-[30px] gap-y-10 md:grid-cols-2 xl:grid-cols-5">
+            @for (group of linkGroups; track group.title) {
+              <section class="flex flex-col items-start gap-5">
+                <h2 class="footer-heading">{{ group.title }}</h2>
+                <ul class="flex flex-col items-start gap-[10px]" role="list">
+                  @for (link of group.links; track link.label) {
+                    <li><a [href]="link.href" class="footer-link">{{ link.label }}</a></li>
+                  }
+                </ul>
+              </section>
+            }
+            <section class="flex flex-col items-start gap-5">
+              <h2 class="footer-heading">{{ contactTitle || 'Get In Touch' }}</h2>
+              <ul class="flex flex-col items-start gap-4" role="list">
+                @for (detail of contactDetails; track detail.text) {
+                  <li class="footer-contact-item">
+                    <span class="footer-contact-icon">
+                      <ng-container [ngTemplateOutlet]="contactIconTpl" [ngTemplateOutletContext]="{ $implicit: detail.icon }"></ng-container>
+                    </span>
+                    <span class="footer-copy">{{ detail.text }}</span>
+                  </li>
+                }
+              </ul>
+            </section>
+          </div>
+        </div>
+      </div>
+      <!-- Bottom CTA banner -->
+      <div class="bg-surface">
+        <div class="mx-auto flex w-full max-w-[1050px] flex-wrap items-center justify-between gap-6 px-6 py-[50px] md:px-8">
+          <div class="flex flex-col gap-2">
+            <h2 class="footer-cta-heading">{{ ctaBanner?.headline }}</h2>
+            @if (ctaBanner?.subline) {
+              <p class="footer-copy">{{ ctaBanner!.subline }}</p>
+            }
+          </div>
+          <a [href]="ctaBanner?.buttonHref || '#'" class="footer-cta-btn">{{ ctaBanner?.buttonText }}</a>
+        </div>
+      </div>
+    }
+
+    <!-- â”€â”€ newsletter â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    @case ('newsletter') {
+      <!-- Top bar: brand + social + divider -->
+      <div class="bg-white">
+        <div class="mx-auto w-full max-w-[1050px] px-6 md:px-8">
+          <div class="flex items-center justify-between py-6">
+            <span class="footer-brand">{{ brandName }}</span>
+            <div class="flex items-center gap-5 text-primary" aria-label="Social links">
+              @for (s of socialLinks; track s.label) {
+                <a [href]="s.href" [attr.aria-label]="s.label" class="footer-social-link">
+                  <ng-container [ngTemplateOutlet]="socialIconTpl" [ngTemplateOutletContext]="{ $implicit: s.icon }"></ng-container>
+                </a>
+              }
+            </div>
+          </div>
+          <hr class="border-border" />
+        </div>
+      </div>
+      <!-- 5-column nav + subscribe form -->
+      <div class="bg-white">
+        <div class="mx-auto w-full max-w-[1050px] px-6 py-16 md:px-8 md:py-20">
+          <div class="grid gap-x-[30px] gap-y-10 md:grid-cols-2 xl:grid-cols-5">
+            @for (group of linkGroups; track group.title) {
+              <section class="flex flex-col items-start gap-5">
+                <h2 class="footer-heading">{{ group.title }}</h2>
+                <ul class="flex flex-col items-start gap-[10px]" role="list">
+                  @for (link of group.links; track link.label) {
+                    <li><a [href]="link.href" class="footer-link">{{ link.label }}</a></li>
+                  }
+                </ul>
+              </section>
+            }
+            <!-- Subscribe column -->
+            <section class="flex flex-col items-start gap-5">
+              <h2 class="footer-heading">{{ contactTitle || 'Get In Touch' }}</h2>
+              <div class="footer-subscribe">
+                <div class="footer-subscribe-group">
+                  <input
+                    type="email"
+                    placeholder="Your Email"
+                    class="footer-subscribe-input"
+                    aria-label="Email address for newsletter"
+                  />
+                  <button type="button" class="footer-subscribe-btn" aria-label="Subscribe">
+                    <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                    </svg>
+                  </button>
+                </div>
+                @if (subscribeHelperText) {
+                  <p class="footer-subscribe-helper">{{ subscribeHelperText }}</p>
+                }
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <!-- Copyright bar -->
+      <div class="bg-surface">
+        <div class="mx-auto flex min-h-[76px] w-full max-w-[1050px] items-center justify-center px-6 py-[25px] md:px-8">
+          <p class="footer-legal">{{ legalText }}</p>
+        </div>
+      </div>
+    }
+
+  }
+
+  <!-- â”€â”€ Shared: social icon SVGs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <ng-template #socialIconTpl let-icon>
+    @switch (icon) {
+      @case ('facebook') {
+        <svg class="size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073c0 6.019 4.388 11.009 10.125 11.927v-8.438H7.078v-3.489h3.047V9.41c0-3.017 1.792-4.686 4.533-4.686 1.313 0 2.686.236 2.686.236v2.962h-1.514c-1.491 0-1.956.928-1.956 1.88v2.27h3.328l-.532 3.49h-2.796V24C19.612 23.082 24 18.092 24 12.073Z" />
+        </svg>
+      }
+      @case ('instagram') {
+        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      }
+      @case ('twitter') {
+        <svg class="h-5 w-6" viewBox="0 0 24 20" fill="currentColor" aria-hidden="true">
+          <path d="M23.954 2.308a9.72 9.72 0 0 1-2.825.813A4.94 4.94 0 0 0 23.294.4a9.874 9.874 0 0 1-3.127 1.225A4.92 4.92 0 0 0 16.616 0c-2.737 0-4.955 2.287-4.955 5.108 0 .4.042.79.127 1.164C7.67 6.06 4.066 4.13 1.64 1.161A5.23 5.23 0 0 0 .97 3.73c0 1.77.872 3.33 2.195 4.244a4.78 4.78 0 0 1-2.245-.64v.065c0 2.473 1.705 4.536 3.968 5.004a4.78 4.78 0 0 1-2.237.088c.63 2.024 2.445 3.496 4.6 3.537A9.86 9.86 0 0 1 0 18.13 13.89 13.89 0 0 0 7.548 20c9.057 0 14.01-7.713 14.01-14.402 0-.223-.005-.438-.015-.655A10.12 10.12 0 0 0 24 2.308h-.046Z" />
+        </svg>
+      }
+    }
+  </ng-template>
+
+  <!-- â”€â”€ Shared: contact detail icons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <ng-template #contactIconTpl let-icon>
+    @switch (icon) {
+      @case ('phone') {
+        <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+        </svg>
+      }
+      @case ('map') {
+        <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+      }
+      @case ('email') {
+        <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+        </svg>
+      }
+    }
+  </ng-template>
+
+</footer>

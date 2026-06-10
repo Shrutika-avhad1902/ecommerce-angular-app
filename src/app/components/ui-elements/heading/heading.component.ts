@@ -25,12 +25,12 @@ export class HeadingComponent {
   };
 
   private readonly sizeMap: Record<HeadingLevel, string> = {
-    h1: 'text-[58px] leading-[80px] tracking-[0.2px]',
-    h2: 'text-[40px] leading-[50px] tracking-[0.2px]',
-    h3: 'text-[24px] leading-8  tracking-[0.1px]',
-    h4: 'text-[20px] leading-7  tracking-[0.1px]',
-    h5: 'text-[16px] leading-6  tracking-[0.1px]',
-    h6: 'text-[14px] leading-5  tracking-[0.2px]',
+    h1: 'text-display',                  // 58px / 80px
+    h2: 'text-heading-xl',               // 40px / 50px
+    h3: 'text-heading-lg',               // 24px / 32px
+    h4: 'text-heading-md leading-7',     // 20px — leading override (token is 30px, design is 28px)
+    h5: 'text-heading-sm',               // 16px / 24px
+    h6: 'text-heading-xs leading-5',     // 14px — leading override (token is 24px, design is 20px)
   };
 
   get textClasses(): string {

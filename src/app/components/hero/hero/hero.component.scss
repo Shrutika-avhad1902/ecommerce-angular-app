@@ -1,4 +1,4 @@
-// ── Slide transitions ──────────────────────────────────────────────────────
+﻿// â”€â”€ Slide transitions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 .hero-slide {
   @apply transition-[opacity,transform] duration-[600ms] ease-in-out;
 }
@@ -11,7 +11,7 @@
   @apply opacity-0 z-0 pointer-events-none;
 }
 
-// ── Navigation arrows (Figma: simple white chevrons, no background) ─────────
+// Navigation arrows
 .carousel-arrow {
   position: absolute;
   top: 50%;
@@ -35,7 +35,16 @@
   }
 }
 
-// ── Indicators (Figma: two white pills w-[62px] h-[10px], gap-[1px]) ────────
+// â”€â”€ Arrow position fix for transparent-header slides (7 & 8) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Without the 98px spacer the section sits at viewport y=0 instead of y=98.
+// calc(50% + 98px) keeps the arrow at the same viewport position as solid slides.
+@media (min-width: 768px) {
+  .hero-no-offset .carousel-arrow {
+    top: calc(50% + 98px);
+  }
+}
+
+// Slide indicators
 .carousel-indicator {
   width: 62px;
   height: 10px;

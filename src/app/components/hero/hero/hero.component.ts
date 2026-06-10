@@ -1,8 +1,6 @@
 import { Component, Input, OnInit, OnDestroy, Output, EventEmitter, signal } from '@angular/core';
 import { NgClass } from '@angular/common';
 
-// Figma design: desktop-shop-header-1 / node 3017:10587 & 3017:10770
-// Design tokens: Montserrat Bold, #FAFAFA text, #2DC071 CTA, h1 58px/80px
 export interface CategoryCard {
   imageUrl: string;
   imageAlt: string;
@@ -23,64 +21,51 @@ export interface HeroSlide {
   description: string;
   ctaLabel: string;
   imageAlt: string;
-  // Slide type 1 — full-cover background image (slide 1 & 3)
   imageUrl?: string;
-  // true = centered content + dark overlay (slide 3); false/undefined = left-aligned (slide 1)
-  centered?: boolean;
-  // Slide type 2 — gradient card with explicit model image (slide 2)
-  bgGradient?: string;
+  centered?: boolean;       // true = centered layout with dark overlay
+  bgGradient?: string;      // gradient card layout
   modelImageUrl?: string;
-  // Slide type 3 — category cards grid (slide 5)
   categoryCards?: CategoryCard[];
-  // Slide type 4 — white bg, two flanking model images, centered dark text, outlined CTA
   leftModelUrl?: string;
   rightModelUrl?: string;
   ctaOutlined?: boolean;
-  // Slide type 5 — blue linear gradient bg, left text, right product image, pill CTA
   productImageUrl?: string;
-  // Feature cards displayed below hero content (slide 8)
   featureCards?: FeatureCard[];
-  // Slide type 6 — split-screen: left half bg photo with text overlay, right half model photo
   splitLeftUrl?: string;
   splitRightUrl?: string;
-  // Slide type 7 — full-cover image, left-aligned, smaller typography
-  smallText?: boolean;
-  // Theme controls text colours
-  theme: 'light' | 'dark'; // light = white text, dark = title/muted text
-  ctaVariant: 'success' | 'primary'; // green | blue
+  smallText?: boolean;      // smaller typography, left-aligned
+  theme: 'light' | 'dark'; // light = white text, dark = dark text
+  ctaVariant: 'success' | 'primary';
 }
 
 export const DEFAULT_SLIDES: HeroSlide[] = [
   {
-    // Figma node 3017:10713 — carousel slide 1 (dark photo, white text, green CTA)
     id: 1,
-    eyebrow: 'SUMMER 2026',
+    eyebrow: 'SUMMER 2020',
     headline: 'NEW COLLECTION',
     description: 'We know how large objects will act,\nbut things on a small scale.',
     ctaLabel: 'SHOP NOW',
     imageUrl: '/images/hero/slide-1-bg.jpg',
-    imageAlt: 'New Collection — Summer 2026',
+    imageAlt: 'New Collection - Summer 2020',
     theme: 'light',
     ctaVariant: 'success',
   },
   {
-    // Figma node 3017:10770 — slide 2 (mint gradient card, dark text, blue CTA)
     id: 2,
-    eyebrow: 'SUMMER 2026',
+    eyebrow: 'SUMMER 2020',
     headline: 'NEW COLLECTION',
-    description: 'We know how large objects will act,\nbut things on a small scale.',
+    description: 'We know how large objects will act,but things on a small scale.',
     ctaLabel: 'SHOP NOW',
-    imageAlt: 'New Collection — Summer 2026',
-    bgGradient: 'from-[#96e9fb] to-[#abecd6]',
+    imageAlt: 'New Collection - Summer 2020',
+    bgGradient: 'from-slide-mint-from to-slide-mint-to',
     modelImageUrl: '/images/hero/slide-2-model.png',
     theme: 'dark',
     ctaVariant: 'primary',
   },
   {
-    // Figma node 3017:10947 — slide 3 (food photo, dark overlay, centered white text, blue CTA)
     id: 3,
     headline: 'GROSERIES DELIVERY',
-    description: 'We know how large objects will act, but things on a\nsmall scale just do not act that way.',
+    description: 'We know how large objects will act, but things on a small scale do not act that way.',
     ctaLabel: 'Start Now',
     imageUrl: '/images/hero/slide-3-bg.jpg',
     imageAlt: 'Groceries Delivery',
@@ -89,19 +74,17 @@ export const DEFAULT_SLIDES: HeroSlide[] = [
     centered: true,
   },
   {
-    // Figma node 3017:11101 — slide 4 (woman headphones photo, dark overlay, centered white text, blue CTA)
     id: 4,
     headline: 'BLACK FRIDAY',
-    description: 'We know how large objects will act, but things on a\nsmall scale just do not act that way.',
+    description: 'We know how large objects will act, but things on a small scale just do not act that way.',
     ctaLabel: 'Start Now',
     imageUrl: '/images/hero/slide-4-bg.jpg',
-    imageAlt: 'Black Friday — Woman with headphones',
+    imageAlt: 'Black Friday - Woman with headphones',
     theme: 'light',
     ctaVariant: 'primary',
     centered: true,
   },
   {
-    // Figma node 3017:11275 — slide 5 (furniture category cards grid)
     id: 5,
     headline: '',
     description: '',
@@ -112,32 +95,31 @@ export const DEFAULT_SLIDES: HeroSlide[] = [
     categoryCards: [
       {
         imageUrl: '/images/hero/slide-5-card-1.jpg',
-        imageAlt: 'Furniture — Plates',
+        imageAlt: 'Furniture - Plates',
         itemCount: '5 Items',
         title: 'FURNITURE',
       },
       {
         imageUrl: '/images/hero/slide-5-card-2.png',
-        imageAlt: 'Furniture — Succulent',
+        imageAlt: 'Furniture - Succulent',
         itemCount: '5 Items',
         title: 'FURNITURE',
       },
       {
         imageUrl: '/images/hero/slide-5-card-3.jpg',
-        imageAlt: 'Furniture — Lamp',
+        imageAlt: 'Furniture - Lamp',
         itemCount: '5 Items',
         title: 'FURNITURE',
       },
       {
         imageUrl: '/images/hero/slide-5-card-4.jpg',
-        imageAlt: 'Furniture — Vases',
+        imageAlt: 'Furniture - Vases',
         itemCount: '5 Items',
         title: 'FURNITURE',
       },
     ],
   },
   {
-    // Figma node 3017:11466 — slide 6 (white bg, flanking models, centered text, outlined CTA)
     id: 6,
     eyebrow: 'SUMMER 2020',
     headline: 'Multicoloured\nTie-dye Sweater',
@@ -151,26 +133,24 @@ export const DEFAULT_SLIDES: HeroSlide[] = [
     ctaOutlined: true,
   },
   {
-    // Figma node 3017:11603 — slide 7 (grey-blue photo, rgba(0,0,0,0.25) overlay, left-aligned small text, blue CTA)
     id: 7,
     eyebrow: 'SUMMER 2020',
     headline: "IT'S A SPECIAL GIFT",
     description: 'We know how large objects will act, but things on a small scale',
     ctaLabel: 'SHOP NOW',
     imageUrl: '/images/hero/slide-7-bg.png',
-    imageAlt: "It's a Special Gift — Summer 2020",
+    imageAlt: "It's a Special Gift - Summer 2020",
     theme: 'light',
     ctaVariant: 'primary',
     smallText: true,
   },
   {
-    // Figma node 3017:11763 — slide 8 (blue gradient bg, right product image, pill CTA)
     id: 8,
     eyebrow: 'SUMMER 2020',
     headline: '-30% Discount',
     description: 'We know how large objects will act,\nbut things on a small scale.',
     ctaLabel: 'Read More',
-    imageAlt: '-30% Discount — Summer 2020',
+    imageAlt: '-30% Discount - Summer 2020',
     theme: 'light',
     ctaVariant: 'primary',
     productImageUrl: '/images/hero/slide-8-product.png',
@@ -193,7 +173,6 @@ export const DEFAULT_SLIDES: HeroSlide[] = [
     ],
   },
   {
-    // Figma node 3017:13033 — slide 9 (split-screen: left leaves bg + text overlay, right denim model)
     id: 9,
     eyebrow: 'SUMMER 2020',
     headline: 'Multicoloured\nTie-dye Sweater',
@@ -206,13 +185,12 @@ export const DEFAULT_SLIDES: HeroSlide[] = [
     splitRightUrl: '/images/hero/slide-9-right-model.png',
   },
   {
-    // Figma node 3017:13507 — slide 10 (full-cover photo bg, left text, right scene image, pill CTA)
     id: 10,
     eyebrow: 'SUMMER 2020',
     headline: '-30% Discount',
     description: 'We know how large objects will act,\nbut things on a small scale.',
     ctaLabel: 'Read More',
-    imageAlt: '-30% Discount — Summer 2020',
+    imageAlt: '-30% Discount - Summer 2020',
     theme: 'light',
     ctaVariant: 'primary',
     imageUrl: '/images/hero/slide-10-bg.jpg',
@@ -229,18 +207,27 @@ export const DEFAULT_SLIDES: HeroSlide[] = [
 })
 export class HeroComponent implements OnInit, OnDestroy {
   @Input() slides: HeroSlide[] = DEFAULT_SLIDES;
-  @Input() autoPlayInterval = 20000000;
+  @Input() autoPlayInterval = 90000;
+  /** When 0 (transparent-header slides), compensates arrow position for the missing spacer. */
+  @Input() stickyHeaderHeight: number = 98;
   /** Controls the loading attribute on all off-screen slide images.
-   *  Slide 0 is always 'eager' (LCP element). Defaults to 'lazy'. */
+   *  Slide 0 is always eager (LCP element). Defaults to lazy. */
   @Input() imageLoading: 'eager' | 'lazy' = 'lazy';
+  /** If true and imageLoading is eager, preload all slide images on init. */
+  @Input() eagerLoadAllSlides = false;
   @Output() ctaClicked = new EventEmitter<HeroSlide>();
+  /** Emits the newly active slide whenever the carousel navigates. */
+  @Output() slideChange = new EventEmitter<HeroSlide>();
 
   activeIndex = signal(0);
   isPaused = signal(false);
 
+  // Preloads current + next slide to avoid visible pop-in on transition.
+  private preloadedSlideIndices = new Set<number>();
   private timer: ReturnType<typeof setInterval> | null = null;
 
   ngOnInit(): void {
+    this.initializePreloadedSlides();
     this.startAutoPlay();
   }
 
@@ -249,7 +236,11 @@ export class HeroComponent implements OnInit, OnDestroy {
   }
 
   goTo(index: number): void {
-    this.activeIndex.set((index + this.slides.length) % this.slides.length);
+    if (!this.slides.length) return;
+    const normalized = this.normalizeIndex(index);
+    this.activeIndex.set(normalized);
+    this.preloadCurrentAndNextSlide(normalized);
+    this.slideChange.emit(this.slides[normalized]);
   }
 
   prev(): void {
@@ -276,10 +267,16 @@ export class HeroComponent implements OnInit, OnDestroy {
     this.ctaClicked.emit(slide);
   }
 
+  getPreloadedImageSrc(slideIndex: number, url?: string): string | null {
+    if (!url) return null;
+    const normalized = this.normalizeIndex(slideIndex);
+    return this.preloadedSlideIndices.has(normalized) ? url : null;
+  }
+
   private startAutoPlay(): void {
     if (this.autoPlayInterval <= 0) return;
     this.timer = setInterval(() => {
-      this.activeIndex.set((this.activeIndex() + 1) % this.slides.length);
+      this.goTo(this.activeIndex() + 1);
     }, this.autoPlayInterval);
   }
 
@@ -294,5 +291,32 @@ export class HeroComponent implements OnInit, OnDestroy {
     this.stopAutoPlay();
     this.startAutoPlay();
   }
-}
 
+  private normalizeIndex(index: number): number {
+    const length = this.slides.length;
+    if (!length) return 0;
+    return (index + length) % length;
+  }
+
+  private preloadCurrentAndNextSlide(index: number): void {
+    if (!this.slides.length) return;
+    const current = this.normalizeIndex(index);
+    const next = this.normalizeIndex(index + 1);
+    this.preloadedSlideIndices.add(current);
+    this.preloadedSlideIndices.add(next);
+  }
+
+  private initializePreloadedSlides(): void {
+    this.preloadedSlideIndices.clear();
+    if (!this.slides.length) return;
+
+    if (this.eagerLoadAllSlides && this.imageLoading === 'eager') {
+      for (let i = 0; i < this.slides.length; i += 1) {
+        this.preloadedSlideIndices.add(i);
+      }
+      return;
+    }
+
+    this.preloadCurrentAndNextSlide(this.activeIndex());
+  }
+}

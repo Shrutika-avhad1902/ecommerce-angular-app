@@ -10,6 +10,15 @@ const meta: Meta<HeroComponent> = {
       control: { type: 'number', min: 0, step: 500 },
       description: 'Auto-play interval in ms. Set to 0 to disable auto-advance.',
     },
+    imageLoading: {
+      control: { type: 'inline-radio' },
+      options: ['lazy', 'eager'],
+      description: 'Browser loading hint for non-first slide images.',
+    },
+    eagerLoadAllSlides: {
+      control: { type: 'boolean' },
+      description: 'If true with eager mode, binds src for all slides on first render.',
+    },
     slides: {
       control: false,
       description: 'Array of HeroSlide objects. The `layout` field on each slide selects the visual variant.',
@@ -40,6 +49,21 @@ export const Slide1_FullCoverLeft: Story = {
 export const Slide2_GradientCard: Story = {
   name: 'Slide 2 — Gradient Card (3017:10770)',
   args: single(DEFAULT_SLIDES[1]),
+};
+
+export const Slide2_Custom: Story = {
+  name: 'Slide 2 Custom Variant',
+  args: single({
+    id: 99,
+    headline: 'Custom Headline',
+    description: 'Your custom description here',
+    ctaLabel: 'Custom CTA',
+    imageAlt: 'Custom image',
+    bgGradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+    modelImageUrl: 'https://via.placeholder.com/400',
+    theme: 'light',
+    ctaVariant: 'primary',
+  }),
 };
 
 export const Slide3_FullCoverCentered: Story = {
@@ -89,5 +113,40 @@ export const AllSlides: Story = {
   args: {
     slides: DEFAULT_SLIDES,
     autoPlayInterval: 4000,
+  },
+};
+
+export const LazyLoadingDemo: Story = {
+  name: 'Lazy Loading Demo (Active + Next)',
+  args: {
+    slides: DEFAULT_SLIDES,
+    autoPlayInterval: 0,
+    imageLoading: 'lazy',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Use this story to demo strong lazy loading. Open DevTools Network tab, filter by Img, enable Disable cache, hard refresh this story, and verify only active and next slide images are fetched initially.',
+      },
+    },
+  },
+};
+
+export const EagerComparisonDemo: Story = {
+  name: 'Eager Comparison Demo',
+  args: {
+    slides: DEFAULT_SLIDES,
+    autoPlayInterval: 0,
+    imageLoading: 'eager',
+    eagerLoadAllSlides: true,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Comparison story. This mode intentionally enables eagerLoadAllSlides so all slide images are requested on first load. Compare against Lazy Loading Demo to show the network difference clearly.',
+      },
+    },
   },
 };

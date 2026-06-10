@@ -1,4 +1,4 @@
-<figure class="flex flex-col gap-[8px] m-0">
+﻿<figure class="flex flex-col gap-[8px] m-0">
   <div [class]="containerClasses">
     <img
       [src]="displaySrc"
@@ -8,8 +8,9 @@
   </div>
 
   @if (caption) {
-    <figcaption class="font-montserrat text-[12px] leading-5 tracking-[0.2px] text-muted text-center">
+    <figcaption class="font-montserrat text-small leading-5 tracking-[0.2px] text-muted text-center">
       {{ caption }}
     </figcaption>
   }
 </figure>
+

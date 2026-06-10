@@ -1,0 +1,103 @@
+/* ── Shared text styles ───────────────────────────────────────────────── */
+
+.footer-heading {
+  @apply font-montserrat text-heading-lg font-bold leading-8 tracking-[0.1px] text-title m-0;
+}
+
+.footer-copy {
+  @apply font-montserrat text-body font-normal leading-5 tracking-[0.2px] text-muted;
+}
+
+.footer-copy p {
+  @apply m-0;
+}
+
+.footer-link {
+  @apply font-montserrat text-link font-bold leading-6 tracking-[0.2px] text-muted no-underline
+         transition-colors duration-200 hover:text-primary
+         focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded;
+}
+
+.footer-link-dark {
+  @apply font-montserrat text-link font-bold leading-6 tracking-[0.2px] text-white/70 no-underline
+         transition-colors duration-200 hover:text-white
+         focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded;
+}
+
+.footer-social-link {
+  @apply inline-flex items-center justify-center transition-opacity duration-200
+         hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-current rounded;
+}
+
+.footer-legal {
+  @apply m-0 text-center font-montserrat text-link font-bold leading-6 tracking-[0.2px] text-muted;
+}
+
+/* ── CTA banner (contact-cta top / feature-cards bottom) ─────────────── */
+
+.footer-cta-heading {
+  @apply font-montserrat text-heading-xl font-bold leading-[3.125rem] tracking-[0.2px] text-title m-0;
+}
+
+.footer-cta-btn {
+  @apply inline-flex shrink-0 items-center justify-center rounded
+         bg-primary px-10 py-[15px]
+         font-montserrat text-btn font-bold leading-[22px] tracking-[0.2px] text-white
+         no-underline transition-colors duration-200
+         hover:bg-primary-dark active:bg-primary-darker
+         focus:outline-none focus-visible:ring-2 focus-visible:ring-primary;
+}
+
+/* ── Contact detail items (contact-cta / feature-cards) ─────────────── */
+
+.footer-contact-item {
+  @apply flex items-start gap-3;
+}
+
+.footer-contact-icon {
+  @apply mt-0.5 flex shrink-0 items-center justify-center text-primary;
+}
+
+/* ── Feature cards (feature-cards top section) ───────────────────────── */
+
+.footer-feature-card {
+  @apply flex flex-col gap-[10px];
+}
+
+.footer-feature-icon {
+  @apply flex size-[50px] shrink-0 items-center justify-center rounded-full bg-danger;
+}
+
+.footer-feature-title {
+  @apply font-montserrat text-heading-sm font-bold leading-6 tracking-[0.1px] text-title m-0;
+}
+
+/* ── Newsletter variant ──────────────────────────────────────────────── */
+
+.footer-brand {
+  @apply font-montserrat text-heading-md font-bold leading-7 tracking-[0.2px] text-title;
+}
+
+.footer-subscribe {
+  @apply flex w-full flex-col gap-[10px];
+}
+
+.footer-subscribe-group {
+  @apply flex w-full overflow-hidden rounded border border-border-input;
+}
+
+.footer-subscribe-input {
+  @apply flex-1 bg-surface px-4 py-3
+         font-montserrat text-body text-title placeholder:text-muted
+         focus:outline-none;
+}
+
+.footer-subscribe-btn {
+  @apply flex shrink-0 items-center justify-center bg-primary px-4 py-3 text-white
+         transition-colors duration-200 hover:bg-primary-dark
+         focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary;
+}
+
+.footer-subscribe-helper {
+  @apply m-0 font-montserrat text-body leading-5 tracking-[0.2px] text-muted;
+}

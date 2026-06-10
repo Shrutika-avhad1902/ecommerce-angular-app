@@ -1,18 +1,41 @@
-// Shadow appears on scroll — position is always sticky (set in template)
-
-// Desktop nav link
-.nav-link {
-  @apply px-3 py-2 text-sm font-semibold text-muted
-         rounded hover:text-primary
+// ── Shared bases ───────────────────────────────────────────────────────────────
+%nav-link-base {
+  @apply px-3 py-2 text-sm font-bold rounded
          transition-colors duration-200
-         focus:outline-none focus-visible:ring-2 focus-visible:ring-primary;
+         focus:outline-none focus-visible:ring-2;
+}
+
+%icon-btn-base {
+  @apply transition-colors duration-200
+         focus:outline-none focus-visible:ring-2 rounded;
+}
+
+%header-login-base {
+  @apply text-sm font-bold transition-colors duration-300;
+}
+
+// ── Nav bar surface ─────────────────────────────────────────────────────────────
+.nav-surface {
+  @apply bg-surface-secondary md:bg-white;
+}
+
+// ── Desktop nav links ───────────────────────────────────────────────────────────
+.nav-link {
+  @extend %nav-link-base;
+  @apply text-muted hover:text-primary focus-visible:ring-primary;
 }
 
 .nav-link-active {
   @apply text-primary;
 }
 
-// Dropdown panel — fade-down animation registered in tailwind.config.js
+.nav-link-light {
+  @extend %nav-link-base;
+  @apply text-white focus-visible:ring-white;
+  &:hover { @apply text-white/75; }
+}
+
+// ── Dropdown panel ──────────────────────────────────────────────────────────────
 .dropdown {
   @apply absolute top-full left-0 mt-1 w-44
          bg-white rounded-lg shadow-lg border border-gray-100
@@ -27,22 +50,32 @@
          focus:outline-none focus-visible:bg-gray-50;
 }
 
-// Mobile nav link
-.mobile-nav-link {
-  @apply block px-3 py-2.5 text-sm font-semibold text-title
-         rounded hover:bg-gray-50 hover:text-primary
-         transition-colors duration-150
-         focus:outline-none;
-}
-
-// Icon buttons
+// ── Icon buttons ────────────────────────────────────────────────────────────────
 .icon-btn {
-  @apply text-title hover:text-primary
-         transition-colors duration-200
-         focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded;
+  @extend %icon-btn-base;
+  @apply text-title hover:text-primary focus-visible:ring-primary;
 }
 
-// Cart badge
+.icon-btn-light {
+  @extend %icon-btn-base;
+  @apply text-white focus-visible:ring-white;
+  &:hover { @apply text-white/75; }
+}
+
+// ── Login / Register link ───────────────────────────────────────────────────────
+.header-login-dark {
+  @extend %header-login-base;
+  @apply text-muted;
+  &:hover { @apply text-primary; }
+}
+
+.header-login-light {
+  @extend %header-login-base;
+  @apply text-white;
+  &:hover { @apply text-white/75; }
+}
+
+// ── Cart / wishlist badge ───────────────────────────────────────────────────────
 .cart-badge {
   @apply absolute -top-1.5 -right-1.5
          w-4 h-4 rounded-full
@@ -52,4 +85,28 @@
          leading-none;
 }
 
-// @keyframes moved to tailwind.config.js → theme.extend.keyframes.fade-down
+// ── Mobile menu Login / Register link ──────────────────────────────────────────
+.mobile-login-link {
+  @apply flex items-center gap-2
+         font-montserrat font-normal text-mobile-nav
+         text-primary hover:text-primary-dark
+         transition-colors duration-200;
+}
+
+// ── Mobile: mobileNavDark=true (slide 7) forces dark solid background.
+// White text/icons from nav-link-light / icon-btn-light stay correct on dark surface.
+@media (max-width: 767px) {
+  nav.bg-transparent:not(.mobile-nav-dark) {
+    @apply bg-surface-secondary border-border-light;
+  }
+  nav.bg-transparent:not(.mobile-nav-dark) a.text-white {
+    @apply text-title;
+  }
+  nav.bg-transparent:not(.mobile-nav-dark) .icon-btn-light {
+    @apply text-title;
+    &:hover { @apply text-primary; }
+  }
+  nav.mobile-nav-dark {
+    @apply bg-surface-dark border-transparent;
+  }
+}

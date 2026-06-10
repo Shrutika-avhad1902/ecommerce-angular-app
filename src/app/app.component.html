@@ -1,5 +1,19 @@
-﻿<!-- App Shell -->
-<app-header />
-<app-hero />
-<router-outlet />
+<app-header [isTransparent]="headerTransparent()" [mobileNavDark]="mobileNavDark()" [showMemberCta]="showMemberCta()" />
 
+<!-- Desktop spacer: pushes content below fixed header (98px = announcement bar + nav). Hidden on mobile and for transparent slides that fill behind the header. -->
+@if (!headerTransparent()) {
+  <div class="hidden md:block h-[98px]" aria-hidden="true"></div>
+}
+
+<app-hero
+  [stickyHeaderHeight]="headerTransparent() ? 0 : 98"
+  (slideChange)="onSlideChange($event)" />
+<router-outlet />
+<app-footer
+  variant="four-col"
+  [contactTitle]="footerContactTitle"
+  [contactLines]="footerContactLines"
+  [socialLinks]="footerSocialLinks"
+  [linkGroups]="footerLinkGroups"
+  [legalText]="footerLegalText"
+/>

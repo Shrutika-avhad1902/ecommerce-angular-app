@@ -1,0 +1,58 @@
+<label
+  class="inline-flex items-center gap-3 select-none"
+  [class.cursor-pointer]="!disabled"
+  [class.cursor-not-allowed]="disabled"
+  [class.opacity-60]="disabled">
+
+  <!-- Hidden native input for keyboard / a11y -->
+  <input
+    class="sr-only"
+    [type]="variant === 'radio' ? 'radio' : 'checkbox'"
+    [checked]="checked"
+    [disabled]="disabled"
+    (change)="toggle()"
+    (focus)="onFocus()"
+    (blur)="onBlur()" />
+
+  <!-- ── Checkbox ─────────────────────────────────────────────── -->
+  @if (variant === 'checkbox') {
+    <span
+      class="inline-flex items-center justify-center shrink-0 transition-all duration-150"
+      [ngClass]="boxClasses"
+      aria-hidden="true">
+      @if (checked) {
+        <svg width="13" height="10" viewBox="0 0 13 10" fill="none"
+          stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 5 5 9 12 1" />
+        </svg>
+      }
+    </span>
+  }
+
+  <!-- ── Radio ────────────────────────────────────────────────── -->
+  @if (variant === 'radio') {
+    <span
+      class="inline-flex items-center justify-center shrink-0 transition-all duration-150"
+      [ngClass]="boxClasses"
+      aria-hidden="true">
+      @if (checked) {
+        <span class="w-[15px] h-[15px] rounded-full bg-white"></span>
+      }
+    </span>
+  }
+
+  <!-- ── Switch ───────────────────────────────────────────────── -->
+  @if (variant === 'switch') {
+    <span [ngClass]="trackClasses" aria-hidden="true">
+      <span [ngClass]="thumbClasses"></span>
+    </span>
+  }
+
+  <!-- Label text -->
+  @if (label) {
+    <span class="font-montserrat font-normal text-heading-sm text-muted">
+      {{ label }}
+    </span>
+  }
+
+</label>
