@@ -207,7 +207,7 @@ export const DEFAULT_SLIDES: HeroSlide[] = [
 })
 export class HeroComponent implements OnInit, OnDestroy {
   @Input() slides: HeroSlide[] = DEFAULT_SLIDES;
-  @Input() autoPlayInterval = 90000;
+  @Input() autoPlayInterval = 8000;
   /** When 0 (transparent-header slides), compensates arrow position for the missing spacer. */
   @Input() stickyHeaderHeight: number = 98;
   /** Controls the loading attribute on all off-screen slide images.
